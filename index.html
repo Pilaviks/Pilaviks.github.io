@@ -95,9 +95,15 @@
             padding: 64px 0 72px;
             display: grid;
             grid-template-columns: 1fr 220px;
-            gap: 48px;
+            grid-template-areas: "text avatar" "badges avatar";
+            column-gap: 48px;
+            row-gap: 0;
             align-items: center;
             border-bottom: 1px solid var(--border);
+        }
+        
+        .hero-text {
+            grid-area: text;
         }
         
         .hero-eyebrow {
@@ -123,6 +129,7 @@
         }
         
         .badge-row {
+            grid-area: badges;
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
@@ -137,6 +144,7 @@
         }
         
         .avatar-placeholder {
+            grid-area: avatar;
             width: 200px;
             height: 200px;
             border-radius: 50%;
@@ -316,11 +324,13 @@
             }
             .hero {
                 grid-template-columns: 1fr;
+                grid-template-areas: "text" "avatar" "badges";
                 padding: 40px 0 48px;
                 text-align: left;
             }
             .avatar-placeholder {
                 justify-self: start;
+                margin-bottom: 24px;
             }
             .hero h1 {
                 font-size: 34px;
@@ -368,19 +378,20 @@
 
     <div class="wrap">
         <section class="hero" id="about">
-            <div>
+            <div class="hero-text">
                 <div class="hero-eyebrow mono">hi, I'm</div>
                 <h1>Aidos Taiyr</h1>
                 <p>
-                    I am an Engineer and a Scientist passionate about applying computational methods to advance biomedicine and drug discovery. My pull toward life sciences shows in recent work: a female-specific structural brain atlas for Kazakhstani computational neurology, a GNN for protein-protein interface prioritization, genomic variant scoring with AlphaGenome, as well as my other ongoing projects.
+                    I am an Engineer and a Scientist passionate about applying computational methods to advance biomedicine and drug discovery. My pull toward life sciences shows in recent work: a female-specific structural brain atlas for Kazakhstani computational neurology,
+                    a GNN for protein-protein interface prioritization, genomic variant scoring with AlphaGenome, as well as my other ongoing projects.
                 </p>
                 <p>
                     I am putting the theoretical biology and chemistry from my high school and university coursework directly to work in my projects, and I aspire to gain even deeper knowledge in these fields — to lead with domain expertise, not just computational tooling.
                 </p>
-                <div class="badge-row mono">
-                    <span class="badge">Research Assistant, NU Med</span>
-                    <span class="badge">Tech Advisor, DS Club</span>
-                </div>
+            </div>
+            <div class="badge-row mono">
+                <span class="badge">Research Assistant, NU Med</span>
+                <span class="badge">Tech Advisor, DS Club</span>
             </div>
             <div class="avatar-placeholder mono">
                 <img src="./photo.jpg" alt="Aidos Taiyr" style="object-position: 50% 27%; transform: scale(1.05);">
@@ -466,7 +477,7 @@
                     <p>First female-specific structural MRI brain template for the Kazakh population, built from 55 T1-weighted subjects. Led the pipeline design, probabilistic atlas construction, and cross-template validation. The early results were written
                         up as a preprint and the final version is in the process of being submitted for a journal publication.
                     </p>
-                    <a class="project-link mono" href="https://assets-eu.researchsquare.com/files/rs-9881225/v1_covered_ea9e9cc2-9826-4dad-af96-64485c7ffbb5.pdf?c=1780417649" target="_blank" rel="noopener noreferrer">
+                    <a class="project-link mono" href="https://doi.org/10.21203/rs.3.rs-9881225/v1" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M9 0H2.5A1.5 1.5 0 0 0 1 1.5v13A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V6l-6-6Zm4.5 6H9V1.5L13.5 6ZM3.5 8.5h9v1h-9v-1Zm0 2.5h9v1h-9v-1Zm0 2.5h6v1h-6v-1Z"></path>
                         </svg> Preprint
@@ -487,8 +498,7 @@
                     <a class="project-link mono" href="https://github.com/Pilaviks/alphagenome-variant-effects" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
-                        </svg>
-                        GitHub
+                        </svg> GitHub
                     </a>
                 </div>
             </article>
