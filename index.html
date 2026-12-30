@@ -3,9 +3,17 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Aidos Taiyr</title>
+    <title>Aidos Taiyr | Machine Learning, Statistics and Optimization</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Aidos Taiyr — engineer working across medical imaging, protein structure, and embedded hardware.">
+    <meta name="description" content="Aidos Taiyr, Computer Science student at Nazarbayev University working on decision-making under uncertainty with statistics, machine learning and optimization.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aidostaiyr.com/">
+    <meta property="og:title" content="Aidos Taiyr | Machine Learning, Statistics and Optimization">
+    <meta property="og:description" content="Aidos Taiyr, Computer Science student at Nazarbayev University working on decision-making under uncertainty with statistics, machine learning and optimization.">
+    <meta property="og:image" content="https://aidostaiyr.com/photo.jpg">
+    <meta property="og:image:alt" content="Aidos Taiyr">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -289,8 +297,63 @@
             height: 13px;
             flex-shrink: 0;
         }
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 20px;
+        }
+        /* Hero links */
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin: 0 0 24px;
+            font-size: 13px;
+            color: var(--text-muted-2);
+        }
+
+        .hero-links a {
+            border-bottom: 1px solid var(--border);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .hero-links a:hover,
+        .hero-links a:focus-visible {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        /* Publications */
+
+        .pubs {
+            padding: 64px 0 0;
+        }
+
+        .pub-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .pub-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-muted-1);
+        }
+
+        .pub-list strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .pub-list .project-link {
+            margin-top: 6px;
+        }
         /* Footer */
-        
+
         footer {
             padding: 56px 0 100px;
             margin-top: 56px;
@@ -322,7 +385,10 @@
                 gap: 12px;
                 padding-top: 24px;
             }
-            .hero {
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 8px 18px;
+            }            .hero {
                 grid-template-columns: 1fr;
                 grid-template-areas: "text" "avatar" "badges";
                 padding: 40px 0 48px;
@@ -369,25 +435,32 @@
         <header>
             <div class="logo mono">aidostaiyr</div>
             <nav class="nav-links mono">
-                <a href="#about">about</a>
+                <a href="#intro">intro</a>
+                <a href="#publications">publications</a>
                 <a href="#work">work</a>
+                <a href="#methods">methods</a>
                 <a href="#contact">contact</a>
             </nav>
         </header>
     </div>
 
     <div class="wrap">
-        <section class="hero" id="about">
+        <section class="hero" id="intro">
             <div class="hero-text">
                 <div class="hero-eyebrow mono">hi, I'm</div>
                 <h1>Aidos Taiyr</h1>
                 <p>
-                    I am an Engineer and a Scientist passionate about applying computational methods to advance biomedicine and drug discovery. My pull toward life sciences shows in recent work: a female-specific structural brain atlas for Kazakhstani computational neurology,
-                    a GNN for protein-protein interface prioritization, genomic variant scoring with AlphaGenome, as well as my other ongoing projects.
+                    I am a Computer Science student, passionate about applying computational methods to problems that matter to society. My current main interest is decision-making under uncertainty, using statistics, machine learning and optimization.
                 </p>
                 <p>
-                    I am putting the theoretical biology and chemistry from my high school and university coursework directly to work in my projects, and I aspire to gain even deeper knowledge in these fields — to lead with domain expertise, not just computational tooling.
+                    As a researcher, in my latest project, SAMO-GIT-BO, I led the extension of a Bayesian optimization method to tune a simulated insulin controller under a safety constraint. I also coordinate the work on a female-specific brain MRI atlas for the Kazakh population.
                 </p>
+                <div class="hero-links mono">
+                    <a href="./cv.pdf" target="_blank" rel="noopener">CV</a>
+                    <a href="https://github.com/Pilaviks" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/aidos-taiyr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="mailto:aidos.taiyr@nu.edu.kz">Email</a>
+                </div>
             </div>
             <div class="badge-row mono">
                 <span class="badge">Research Assistant, NU Med</span>
@@ -400,102 +473,97 @@
     </div>
 
     <div class="wrap">
-        <section class="worked">
-            <div class="section-label mono">Domains</div>
-            <div class="worked-grid">
-                <div class="worked-cell">
-                    <div class="title">Neuroimaging pipelines</div>
-                    <div class="desc">Data preprocessing, anatomical and statistical brain template construction, and validation.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Structural biology</div>
-                    <div class="desc">Graph neural networks, spatial features.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Embedded systems</div>
-                    <div class="desc">Bare-metal C, sensor fusion, control loops.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Applied ML</div>
-                    <div class="desc">Classical + deep models, benchmarking.</div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <div class="wrap">
-        <section class="worked">
-            <div class="section-label mono">Methods &amp; tools</div>
-            <div class="worked-grid">
-                <div class="worked-cell">
-                    <div class="title">Programming</div>
-                    <div class="desc">Python, C/C++, CUDA C++, Java, SQL.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Geometric deep learning</div>
-                    <div class="desc">PyTorch, PyTorch Geometric; residue-level spatial graphs.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Ranking under imbalance</div>
-                    <div class="desc">PR-AUC, Precision@K, F1@K; scikit-learn, XGBoost.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Registration &amp; atlases</div>
-                    <div class="desc">ANTs, FreeSurfer, FSL; probabilistic template construction.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Structural bioinformatics</div>
-                    <div class="desc">PDB/mmCIF parsing, interface labelling, RDKit.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Medical image analysis</div>
-                    <div class="desc">DICOM pipelines, ResNet transfer learning, Grad-CAM.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Statistical analysis</div>
-                    <div class="desc">NumPy, Matplotlib, Seaborn; validation and QC metrics.</div>
-                </div>
-                <div class="worked-cell">
-                    <div class="title">Embedded systems</div>
-                    <div class="desc">Bare-metal C on ARM Cortex-M, I2C, PWM, PID control.</div>
-                </div>
-            </div>
+        <section class="pubs" id="publications">
+            <div class="section-label mono">Publications</div>
+            <ul class="pub-list">
+                <li>
+                    <strong>Taiyr, A.</strong>, Nabidolla, R., Rai, H. M. &ldquo;Safety-Aware Multi-Objective GIT-BO for High-Dimensional Treatment-Protocol Optimization.&rdquo; Preprint, 2026.
+                    <br>
+                    <a class="project-link mono" href="https://arxiv.org/abs/2612.38472" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M9 0H2.5A1.5 1.5 0 0 0 1 1.5v13A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V6l-6-6Zm4.5 6H9V1.5L13.5 6ZM3.5 8.5h9v1h-9v-1Zm0 2.5h9v1h-9v-1Zm0 2.5h6v1h-6v-1Z"></path>
+                        </svg> arXiv
+                    </a>
+                </li>
+                <li>
+                    <strong>Taiyr, A.</strong>, et al. &ldquo;KAZF55: A Female-Specific Structural MRI Template Reducing Systematic Registration Mismatch in Kazakh Women.&rdquo; Submitted to a journal, 2026.
+                </li>
+                <li>
+                    Kaliyev, M., <strong>Taiyr, A.</strong>, et al. &ldquo;Global Reference Bias in Neuroimaging: A Female-Specific Template to Reduce Diagnostic Bias.&rdquo; Preprint, 2026.
+                    <br>
+                    <a class="project-link mono" href="https://doi.org/10.21203/rs.3.rs-9881225/v1" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M9 0H2.5A1.5 1.5 0 0 0 1 1.5v13A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V6l-6-6Zm4.5 6H9V1.5L13.5 6ZM3.5 8.5h9v1h-9v-1Zm0 2.5h9v1h-9v-1Zm0 2.5h6v1h-6v-1Z"></path>
+                        </svg> Research Square
+                    </a>
+                </li>
+            </ul>
         </section>
     </div>
 
     <div class="wrap">
         <section class="work" id="work">
-            <div class="section-label mono">My work</div>
+            <div class="section-label mono">Selected work</div>
+
+            <article class="project">
+                <div class="thumb-placeholder mono">
+                    <img src="./samo-gitbo_illustration.svg" alt="Abstract illustration of an optimization landscape: contour lines, a hatched unsafe region behind a dashed safety boundary, and sample points converging on a glowing optimum">
+                </div>
+                <div>
+                    <div class="eyebrow mono">01 · Project Lead · Sep–Dec 2026</div>
+                    <h3>SAMO-GIT-BO: Safety-Constrained Bayesian Optimization</h3>
+                    <p>Extended GIT-BO (ICLR 2026) to two objectives and a safety constraint, and used it to tune 32 settings of a simulated insulin controller. It reduced unsafe trials from 16.0 to 4.5 per 100 compared with unconstrained GIT-BO, with no significant difference in solution quality. Established methods (qNEHVI, qParEGO) remained stronger.</p>
+                    <div class="project-links">
+                        <a class="project-link mono" href="https://arxiv.org/abs/2612.38472" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M9 0H2.5A1.5 1.5 0 0 0 1 1.5v13A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V6l-6-6Zm4.5 6H9V1.5L13.5 6ZM3.5 8.5h9v1h-9v-1Zm0 2.5h9v1h-9v-1Zm0 2.5h6v1h-6v-1Z"></path>
+                            </svg> arXiv
+                        </a>
+                        <a class="project-link mono" href="https://github.com/Pilaviks/samo-gitbo" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+                            </svg> GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
 
             <article class="project">
                 <div class="thumb-placeholder mono">
                     <img src="./tskimg.png" alt="Sagittal MRI slice with probabilistic brain atlas segmentation overlay">
                 </div>
                 <div>
-                    <div class="eyebrow mono">01 · NU School of Medicine · Research project</div>
+                    <div class="eyebrow mono">02 · Research Assistant, NU School of Medicine · Aug 2025–Present</div>
                     <h3>Kazakh Female Brain Atlas</h3>
-                    <p>First female-specific structural MRI brain template for the Kazakh population, built from 55 T1-weighted subjects. Led the pipeline design, probabilistic atlas construction, and cross-template validation. The early results were written
-                        up as a preprint and the final version is in the process of being submitted for a journal publication.
-                    </p>
+                    <p>A probabilistic brain MRI template built from 55 subjects. I took over coordination of the project in June 2026 and redesigned the processing pipeline after finding the first atlas tilted and distorted. On 7 held-out scans, the template needed less deformation than the standard MNI152 template in every case. Manuscript submitted to a journal.</p>
                     <a class="project-link mono" href="https://doi.org/10.21203/rs.3.rs-9881225/v1" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M9 0H2.5A1.5 1.5 0 0 0 1 1.5v13A1.5 1.5 0 0 0 2.5 16h11a1.5 1.5 0 0 0 1.5-1.5V6l-6-6Zm4.5 6H9V1.5L13.5 6ZM3.5 8.5h9v1h-9v-1Zm0 2.5h9v1h-9v-1Zm0 2.5h6v1h-6v-1Z"></path>
-                        </svg> Preprint
+                        </svg> Early preprint
                     </a>
                 </div>
             </article>
 
             <article class="project">
                 <div class="thumb-placeholder mono">
-                    <img src="./dna-riso.png" alt="Riso-style illustration of a DNA double helix with a highlighted variant site">
+                    <img src="./fitness_illustration.svg" alt="Pictograms of a tennis player, runner, swimmer and cyclist connected by a network of data nodes">
                 </div>
                 <div>
-                    <div class="eyebrow mono">02 · NU Department of Biology</div>
-                    <h3>Genomic Variant Effect Prediction with AlphaGenome</h3>
-                    <p>Applied AlphaGenome biological deep learning framework to score candidate genomic variants for RNA and splicing effects, interpreting predictions across tissues as part of a computational biology literature review on ageing–cancer
-                        interplay.
-                    </p>
-                    <a class="project-link mono" href="https://github.com/Pilaviks/alphagenome-variant-effects" target="_blank" rel="noopener noreferrer">
+                    <div class="eyebrow mono">03 · Machine Learning Lead · Sep 2026–Present</div>
+                    <h3>AI Fitness Platform (Senior Project)</h3>
+                    <p>I lead the machine learning and data work in a five-person team. We built a pipeline that uses a local language model to turn web sources in 21 languages into structured data, checking each fact against a quote in its source. It produced a databank of 500+ elite tennis players and is being extended to Olympic sports.</p>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="thumb-placeholder mono">
+                    <img src="./protein_interface.png" alt="3D rendering of a protein surface with electrostatic potential and interface region highlighted">
+                </div>
+                <div>
+                    <div class="eyebrow mono">04 · Independent project · Dec 2025</div>
+                    <h3>Protein–Protein Interface Residue Ranking</h3>
+                    <p>Ranked protein residues by how likely they are to be part of an interface, using a 3-layer graph neural network on 3D structure. Trained and evaluated on about 1,900 chain-level examples with complex-level splits, and compared against heuristic, logistic regression and random forest baselines.</p>
+                    <a class="project-link mono" href="https://github.com/Pilaviks/Comp_BioChem_Project" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
                         </svg> GitHub
@@ -505,15 +573,13 @@
 
             <article class="project">
                 <div class="thumb-placeholder mono">
-                    <img src="./protein_interface.png" alt="3D rendering of a protein surface with electrostatic potential and interface region highlighted">
+                    <img src="./dna-riso.png" alt="Riso-style illustration of a DNA double helix with a highlighted variant site">
                 </div>
                 <div>
-                    <div class="eyebrow mono">03 · Independent project</div>
-                    <h3>Geometry-Aware Protein-Protein Interface Prioritization</h3>
-                    <p>Designed and trained a custom 3-layer distance-weighted message-passing GNN over residue-level spatial graphs, built entirely from single-chain 3D structure — no partner chain, sequence alignments, or pretrained language models. Since
-                        interface residues are sparse, evaluated the model in a rank-based setting (PR-AUC, Precision@K, F1@K) with complex-level train/test splits to prevent leakage, benchmarking it against self-implemented logistic regression, random
-                        forest, and heuristic baselines on ~1,900 PDB complexes, with 3D case studies of top-ranked residues.</p>
-                    <a class="project-link mono" href="https://github.com/Pilaviks/Comp_BioChem_Project" target="_blank" rel="noopener noreferrer">
+                    <div class="eyebrow mono">05 · Research Assistant, NU Department of Biology · Jan–Feb 2026</div>
+                    <h3>Genomic Variant Scoring with AlphaGenome</h3>
+                    <p>Scored 237 non-coding pathogenic ClinVar variants for RNA expression and splicing effects across 4 tissues, and ranked the top 25 candidates by predicted regulatory impact.</p>
+                    <a class="project-link mono" href="https://github.com/Pilaviks/alphagenome-variant-effects" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
                         </svg> GitHub
@@ -526,9 +592,9 @@
                     <img src="./AHRS_project.jpg" alt="IMU click board wired via ribbon cable to an STM32F411 mikromedia development board">
                 </div>
                 <div>
-                    <div class="eyebrow mono">04 · Independent project</div>
-                    <h3>Miniature AHRS on STM32F411</h3>
-                    <p>Bare-metal C on ARM Cortex-M4 — interrupt-driven sensor fusion, complementary filter, PID control loop — debugged without any UART tooling.</p>
+                    <div class="eyebrow mono">06 · Independent project · May 2026</div>
+                    <h3>Attitude Estimation and Servo Control on STM32F411</h3>
+                    <p>Pitch and roll estimation from an accelerometer and gyroscope with a complementary filter, and a PID controller for a servo. Written in C with STM32 HAL on an ARM Cortex-M4.</p>
                     <a class="project-link mono" href="https://github.com/Pilaviks/STM32-AHRS" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
@@ -536,39 +602,30 @@
                     </a>
                 </div>
             </article>
+        </section>
+    </div>
 
-            <article class="project">
-                <div class="thumb-placeholder mono">
-                    <img src="./pneumonia_detection.png" alt="Chest X-ray next to its Grad-CAM heatmap overlay highlighting the model's focus region">
+    <div class="wrap">
+        <section class="worked" id="methods">
+            <div class="section-label mono">Methods and tools</div>
+            <div class="worked-grid">
+                <div class="worked-cell">
+                    <div class="title">Optimization</div>
+                    <div class="desc">Bayesian optimization, constrained and multi-objective problems</div>
                 </div>
-                <div>
-                    <div class="eyebrow mono">05 · Independent project</div>
-                    <h3>Pneumonia Detection Classifier</h3>
-                    <p>Fine-tuned ResNet-18/50 on 25,000+ DICOM chest X-rays with weighted loss for class imbalance; Grad-CAM heatmaps for interpretability. Best F1 0.6751, recall 0.7521, accuracy 0.84.</p>
+                <div class="worked-cell">
+                    <div class="title">Statistics and machine learning</div>
+                    <div class="desc">PyTorch, PyTorch Geometric, scikit-learn, nonparametric hypothesis testing</div>
                 </div>
-            </article>
-
-            <article class="project">
-                <div class="thumb-placeholder mono">
-                    <img src="./financial_market.jpg" alt="Financial market data terminal display with candlestick chart and numeric tickers">
+                <div class="worked-cell">
+                    <div class="title">Medical imaging</div>
+                    <div class="desc">ANTs, FreeSurfer, FSL</div>
                 </div>
-                <div>
-                    <div class="eyebrow mono">06 · Independent project</div>
-                    <h3>Predicting Term Deposit Subscriptions</h3>
-                    <p>XGBoost and a stacking ensemble (SVM + XGBoost → RF meta) on imbalanced bank marketing data. Stacking ensemble reached F1 0.5606, AUC 0.9102, recall 0.7115.</p>
+                <div class="worked-cell">
+                    <div class="title">Programming</div>
+                    <div class="desc">Python (including Numba), SQL, C/C++, CUDA C++, Java</div>
                 </div>
-            </article>
-
-            <article class="project">
-                <div class="thumb-placeholder mono">
-                    <img src="./breast_cancer.png" alt="SVM decision boundary over the first two principal components, separating malignant and benign samples with support vectors marked">
-                </div>
-                <div>
-                    <div class="eyebrow mono">07 · Independent project</div>
-                    <h3>Breast Cancer Diagnostic Classifier</h3>
-                    <p>Reproducible scikit-learn SVM pipeline on the UCI Breast Cancer dataset, tuned via GridSearchCV. 96% accuracy, 97% precision, 95% recall.</p>
-                </div>
-            </article>
+            </div>
         </section>
     </div>
 
@@ -577,12 +634,11 @@
             <a href="mailto:aidos.taiyr@nu.edu.kz">email</a>
             <a href="https://github.com/Pilaviks" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/aidos-taiyr/" target="_blank" rel="noopener noreferrer">linkedin</a>
-            <!-- TODO: restore once cv.pdf is added to the repo
-                <a href="./cv.pdf">cv.pdf</a>
-                -->
+            <a href="./cv.pdf" target="_blank" rel="noopener">cv</a>
         </footer>
     </div>
 
 </body>
+
 
 </html>

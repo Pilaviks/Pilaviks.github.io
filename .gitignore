@@ -3,3 +3,6 @@
 # Personal documents — never publish
 Master_CV.pdf
 *_CV.pdf
+
+# CV source
+*.tex
